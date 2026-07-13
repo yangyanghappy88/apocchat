@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Apocalyptic Dynasty Chat</title>
+
+<style>
+
+/* css */
+html,body{
+    margin:0;
+    padding:0;
+    background:#081522;
+    overflow:hidden;
+    height:100%;
+    font-family:Segoe UI;
+}
+
+#sidebar{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    background:
+        linear-gradient(
+            180deg,
+            #10253d,
+            #081522
+        );
+}
+
+#header{
+    background:#14345c;
+    color:#b7d8ff;
+    text-align:center;
+    padding:10px;
+    font-size:18px;
+    font-weight:bold;
+    border-bottom:1px solid #284f77;
+    letter-spacing:1px;
+}
+
+#chat{
+    flex:1;
+    overflow-y:auto;
+    padding:10px;
+}
+
+.message{
+    margin-bottom:12px;
+    line-height:1.3;
+    word-wrap:break-word;
+}
+
+</style>
+
+</head>
+<body>
+
+<div id="sidebar">
+
+    <div id="header">
+        APOCALYPTIC DYNASTY
+    </div>
+
+    <div id="chat"></div>
+
+</div>
+
+<script>
+
+// js
+const messages = [
+
+{
+name:"Fern",
+text:"Courier New,not the darkest purple, 14px",
+font:"Courier New",
+size:"14px",
+color:"#8f72d7"
+},
+
+{
+name:"Shine",
+text:"any font, lightest blue",
+font:"Arial",
+size:"14px",
+color:"#bce8ff"
+},
+
+{
+name:"WDTDG",
+text:"Idk what this is",
+font:"Verdana",
+size:"14px",
+color:"#cccccc"
+},
+
+{
+name:"ian",
+text:"12px, whatever this color is lol",
+font:"Arial",
+size:"12px",
+color:"#9ea8ff"
+},
+
+{
+name:"𝓪𝓷𝓰𝓼𝓽",
+text:"sometimes segoe UI 15px",
+font:"Segoe UI",
+size:"15px",
+color:"#d7d7d7"
+},
+
+{
+name:"someone unwanted",
+text:"any font 8 px",
+font:"Arial",
+size:"8px",
+color:"#bbbbbb"
+},
+
+{
+name:"Rose",
+text:"Emerald green 14px Tahoma italic",
+font:"Tahoma",
+size:"14px",
+color:"#50C878",
+italic:true
+},
+
+{
+name:"Phoenix",
+text:"uhh whatever this is",
+font:"Georgia",
+size:"14px",
+color:"#ff914d"
+},
+
+{
+name:"𝕛𝕦𝕟𝕚𝕡𝕖𝕣",
+text:"dark turquoise, special font",
+font:"Georgia",
+size:"14px",
+color:"#00b7a8"
+},
+
+{
+name:"",
+text:"time for a new conversation! hello everyone!",
+font:"Segoe UI",
+size:"14px",
+color:"#8ecbff"
+},
+
+{
+name:"",
+text:"Ello",
+font:"Segoe UI",
+size:"14px",
+color:"#ffffff"
+},
+
+{
+name:"",
+text:"can I close?",
+font:"Segoe UI",
+size:"14px",
+color:"#dddddd"
+},
+
+{
+name:"",
+text:"no dont do it!",
+font:"Segoe UI",
+size:"14px",
+color:"#dddddd"
+},
+
+{
+name:"",
+text:"no one",
+font:"Segoe UI",
+size:"14px",
+color:"#dddddd"
+},
+
+{
+name:"Emi",
+text:"This looks very chess player so like these 2",
+font:"Segoe UI",
+size:"14px",
+color:"#9ccfff"
+},
+
+{
+name:"",
+text:"Hmm, and it all begins again, life continues and we repeat our past mistakes...welp anyways",
+font:"Segoe UI",
+size:"14px",
+color:"#bbbbbb"
+},
+
+{
+name:"Lucid",
+text:"okay",
+font:"Segoe UI",
+size:"14px",
+color:"#ffffff"
+},
+
+{
+name:"",
+text:"the conversation sidebar isn't very active",
+font:"Segoe UI",
+size:"14px",
+color:"#6f8ca5"
+}
+
+];
+
+const chat = document.getElementById("chat");
+
+messages.forEach(msg=>{
+
+    const div=document.createElement("div");
+    div.className="message";
+
+    div.style.fontFamily=msg.font;
+    div.style.fontSize=msg.size;
+    div.style.color=msg.color;
+
+    if(msg.italic)
+        div.style.fontStyle="italic";
+
+    if(msg.name!="")
+        div.innerHTML="<strong>"+msg.name+"</strong>: "+msg.text;
+    else
+        div.textContent=msg.text;
+
+    chat.appendChild(div);
+
+});
+
+chat.scrollTop=chat.scrollHeight;
+
+</script>
+
+</body>
+</html>
